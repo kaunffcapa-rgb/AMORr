@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: #0f0f14;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: #fff;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #ff4d88;
+}
+
+.heart {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from { top: -50px; }
+    to { top: 100vh; }
+}
+
+.hidden {
+    display: none;
+}
+
+#finalMessage {
+    padding: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 90%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 77, 136, 0.6);
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+.texto {
+    max-width: 95%;
+    margin: 30px auto;
+    background: rgba(255, 77, 136, 0.08);
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+    box-shadow: 0 0 20px rgba(255, 77, 136, 0.2);
+}
+
+h2 {
+    text-align: center;
+    color: #ff4d88;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="instruction">Clique 14 vezes nos corações ❤️</h1>
+
+<div id="finalMessage" class="hidden">
+
+<h1>🌙 Feliz aniversário, meu coração 💖</h1>
+
+<div class="gallery">
+    <img src="https://i.imgur.com/iy25rHC.jpeg">
+    <img src="https://i.imgur.com/QhmlxTW.jpeg">
+    <img src="https://i.imgur.com/7hPqwCG.jpeg">
+    <img src="https://i.imgur.com/wME850Y.jpeg">
+</div>
+
+<div class="texto">
+
+<p>eu quero que você saiba que você tem um lugar especial no meu coração que ninguém pode competir.</p>
+
+<p>eu realmente gostaria de poder descrever você, mas sinto que todas as palavras do mundo se parecem insuficientes para expressar o brilho dos meus olhos ao olhar para a sua foto no meio da madrugada me imaginando ao seu lado, ouvindo as suas histórias, suas experiências sendo ruins ou não, seus sonhos e suas vontades, e principalmente, a maneira de como viveremos o suficiente para criar mais momentos especiais com você.</p>
+
+<p>eu amo você e a cada detalhe de você, cada falha e cada peculiaridade, seus pequenos "surtos" são como uma nova chance de me apaixonar ainda mais pela mulher de fases que você é, às vezes me pergunto como lidar com teu jeito de amar, e toda vez eu acredito ainda mais que você vale a pena, eu amo você completamente, nunca duvide disso quando eu disser isso porque é literalmente a verdade.</p>
+
+<p>você entrou na minha vida em um piscar de olhos, me conquistando e me fazendo te querer cada dia mais, você é o motivo de eu sorrir em momentos que não me convém, toda vez que converso com você, quando ouço sua voz, percebo que o que eu procurava tava bem ali.</p>
+
+<p>o mundo nunca foi e nem vai ser perfeito, mas espero estar com você em todos os momentos difíceis e que algum dia eu possa viver uma vida contigo.</p>
+
+<p>eu tô aqui com você e por você, mesmo não podendo estar totalmente, estive ontem, vou estar amanhã e até quando você quiser que eu esteja, tentando te proteger, te amando e tentando encher o seu coração de felicidade da mesma maneira que você fez com o meu.</p>
+
+<p>eu esperei anos por alguém como você, que me amasse de volta e que me fizesse feliz e agora penso que valeu a pena esperar cada milésimo, você é incrível, queria poder te olhar todos os dias, você sem nada, sem maquiagem e todos àqueles troços que no qual você não precisa.</p>
+
+<p>espero que você fique, mesmo que chova problemas, e todos vierem contra nós.</p>
+
+<p>eu poderia ficar dizendo te amo todos os dias, mas resolvi escrever este texto pra ti.</p>
+
+<h2>Te amo ❤️<br><i>ass: seu amor de merda</i></h2>
+
+</div>
+</div>
+
+<script>
+let count = 0;
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    heart.onclick = function() {
+        heart.remove();
+        count++;
+        if (count === 14) {
+            document.getElementById("instruction").classList.add("hidden");
+            document.getElementById("finalMessage").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    };
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
